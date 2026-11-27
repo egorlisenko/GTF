@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3649,9 +3649,7 @@ body.maintenance-active{overflow:hidden}
   </div>
 </div>
 
-<script src="uk.js"></script>
 <script src="ru.js"></script>
-<script src="en.js"></script>
 <script src="by.js"></script>
 <script>
 
@@ -3783,8 +3781,8 @@ const views = { login: $('loginForm'), register: $('registerForm'), pending: $('
 
 let me = { uid: null, role: null };
 window.LANG = window.LANG || {};
-const LANGS = ['uk', 'ru', 'en', 'by'];
-let lang = 'uk';
+const LANGS = ['ru', 'by'];
+let lang = 'ru';
 let theme = 'light';
 let pendingPrefs = null;
 let prefsReady = Promise.resolve();
@@ -5968,7 +5966,7 @@ function translateTree(root) {
 ;
 function languageFlagSource(code){return({uk:'https://flagcdn.com/ua.svg',ru:'flags/ru.svg',en:'https://flagcdn.com/gb.svg',by:'flags/by.svg'})[code]||'flags/generic.svg'}
 function setLang(l, save) {
-  lang = LANGS.includes(l) ? l : 'uk';
+  lang = LANGS.includes(l) ? l : 'ru';
   document.documentElement.lang = lang;
   $('langBtn').querySelector('.dd-label').textContent = LANG_NAMES[lang];
   $('langCurrentFlag').src = languageFlagSource(lang);
@@ -5989,7 +5987,7 @@ const nativeAlert = window.alert.bind(window);
 window.alert = m => nativeAlert(tr(String(m)));
 
 document.querySelectorAll('.set-theme').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme, true)));
-const LANG_NAMES = { uk: 'Українська', ru: 'Русский', en: 'English', by: 'Беларуская' };
+const LANG_NAMES = { ru: 'Русский', by: 'Беларуская' };
 $('langBtn').addEventListener('click', () => openList('Мова', LANGS.map(k => ({ key: k, name: LANG_NAMES[k], flag: languageFlagSource(k) })), lang, it => setLang(it.key, true), 'settings'));
 
 applyTheme(safeStorage.getItem('theme') === 'dark' ? 'dark' : 'light', false);
@@ -7758,7 +7756,7 @@ const PEOPLE_PROFILE_TEXT={
   by:{photos:'Усе фатаграфіі',best:'Найлепшыя',comments:'Каментары аўтара',geography:'Геаграфія',photoCount:'Фатаграфіі',monthCount:'За месяц',likes:'Падабайкі',back:'Назад',allPhotos:'Усе фатаграфіі аўтара',bestPhotos:'Найлепшыя фатаграфіі',commentsTitle:'Каментары аўтара',photoGeography:'Геаграфія фатаграфій',mainLocation:'Часцей за ўсё фатаграфуе ў',noPhotos:'У карыстальніка пакуль няма апублікаваных фатаграфій',noComments:'Карыстальнік яшчэ не пакідаў каментарыяў',noGeography:'Няма даных пра геаграфію фатаграфій',noLocation:'Месца не пазначана',loading:'Загрузка профілю…',notFound:'Не ўдалося знайсці профіль'}
 };
 
-function peopleProfileText(key){return (PEOPLE_PROFILE_TEXT[lang]||PEOPLE_PROFILE_TEXT.uk)[key]||key}
+function peopleProfileText(key){return (PEOPLE_PROFILE_TEXT[lang]||PEOPLE_PROFILE_TEXT.ru)[key]||key}
 function showUserProfileError(error){$('userProfileName').textContent=peopleProfileText('notFound');$('userProfileMessage').textContent=error&&error.message||peopleProfileText('notFound');$('userProfileMessage').classList.remove('hidden')}
 function peopleProfileLink(uid,name){const label=String(name||'—').trim(),targetId=uid||null,clickable=!!targetId||label!=='—';const node=document.createElement(clickable?'button':'span');node.textContent=label;if(clickable){node.type='button';node.className='people-profile-link';if(targetId)node.dataset.profileId=targetId;node.addEventListener('click',async event=>{event.stopPropagation();try{let profileId=targetId;if(!profileId){const result=await db.from('profiles').select('id,username').ilike('username',escapeLikePattern(label)).limit(5);profileId=(result.data||[]).find(profile=>String(profile.username||'').toLocaleLowerCase()===label.toLocaleLowerCase())?.id;if(!profileId){const photoResult=await db.from('photos').select('owner_id,owner_name').eq('status','approved').ilike('owner_name',escapeLikePattern(label)).limit(20);profileId=(photoResult.data||[]).find(photo=>String(photo.owner_name||'').toLocaleLowerCase()===label.toLocaleLowerCase())?.owner_id}if(!profileId){alert(peopleProfileText('notFound'));return}}await openUserProfile(profileId,false,label)}catch(error){if($('userProfilePage').classList.contains('hidden'))alert(error&&error.message||peopleProfileText('notFound'));else showUserProfileError(error)}})}return node}
 function profileStat(label,value){const item=document.createElement('div');item.className='people-profile-stat';const count=document.createElement('b');count.textContent=Number(value||0).toLocaleString(lang==='by'?'be':lang);const caption=document.createElement('span');caption.textContent=label;item.append(count,caption);return item}
@@ -8679,7 +8677,7 @@ $('ppFullscreen').addEventListener('click',async()=>{const target=$('ppImg').par
 document.addEventListener('fullscreenchange',()=>{const target=$('ppImg').parentElement;if(document.fullscreenElement!==target&&!target.classList.contains('is-expanded')&&target.style.maxWidth==='none')target.style.maxWidth=Math.min(1300,$('ppImg').naturalWidth||1300)+'px'});
 
 function ppL() {
-  const T = LANG[lang] || LANG.uk || {};
+  const T = LANG[lang] || LANG.ru || {};
   return {
     M: T.months || ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],
     MN: T.monthsNom || ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'],
